@@ -1,4 +1,4 @@
-namespace Employee_ERP.Models
+﻿namespace Employee_ERP.Models
 {
     public class ErrorViewModel
     {
