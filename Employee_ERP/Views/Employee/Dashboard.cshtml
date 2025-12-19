@@ -1,0 +1,260 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #f5f7fa);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .dashboard-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0d47a1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* GLASS CARD */
+        .glass-card {
+            padding: 28px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+            transition: .35s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+            .glass-card:hover {
+                transform: translateY(-8px) scale(1.03);
+                box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+            }
+
+        .icon {
+            font-size: 52px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            padding: 18px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Add subtle animated gradient background */
+        body {
+            background: linear-gradient(120deg, #dff1ff, #f5f7fa, #e2ecff);
+            background-size: 400% 400%;
+            animation: backgroundFlow 12s ease infinite;
+        }
+
+        @@keyframes backgroundFlow {
+            0%
+
+        {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+
+        }
+
+        /* Glow hover effect for cards */
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        /* Add floating animation */
+        .glass-card {
+            animation: floatCards 3s ease-in-out infinite;
+        }
+
+        @@keyframes floatCards {
+            0%, 100%
+
+        {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-6px);
+        }
+
+        }
+
+        /* Icons color pop effect */
+        .icon {
+            transition: .3s ease;
+        }
+
+        .glass-card:hover .icon {
+            transform: scale(1.2) rotate(3deg);
+            color: #1976d2;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Info boxes with soft glow */
+        .info-box {
+            background: rgba(255,255,255,0.9);
+            border-left: 5px solid #0d47a1;
+            transition: 0.3s ease;
+        }
+
+            .info-box:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            }
+
+        /* Title animation */
+        .dashboard-title {
+            animation: fadeDown 1s ease;
+        }
+
+        @@keyframes fadeDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGOUT BUTTON -->
+    <a href="/Auth/Login" class="btn btn-danger position-fixed" style="top:20px; right:20px; padding:10px 18px; border-radius:12px; font-weight:600; z-index:999;">
+        Logout
+    </a>
+
+    <div class="container mt-5">
+        <h2 class="text-center dashboard-title">Employee Dashboard</h2>
+        <p class="text-center text-muted mb-5">Welcome, @ViewBag.EmpName</p>
+
+        <!-- ===== TOP GRID (CARDS) ===== -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- PROFILE -->
+            <div class="col-md-4">
+                <a href="/Employee/Profile" class="text-decoration-none text-dark">
+                    <div class="glass-card text-center">
+                        <div class="icon">👤</div>
+                        <h5 class="fw-bold">Profile</h5>
+                        <p class="text-muted small">Update your personal details</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- APPLY LEAVE -->
+            <div class="col-md-4">
+                <a href="/Employee/ApplyLeave" class="text-decoration-none text-dark">
+                    <div class="glass-card text-center">
+                        <div class="icon">📝</div>
+                        <h5 class="fw-bold">Apply Leave</h5>
+                        <p class="text-muted small">Submit leave or half‑day request</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- TASKS -->
+            <div class="col-md-4">
+                <a href="/Employee/Tasks" class="text-decoration-none text-dark">
+                    <div class="glass-card text-center">
+                        <div class="icon">📂</div>
+                        <h5 class="fw-bold">My Tasks</h5>
+                        <p class="text-muted small">View / update your tasks & progress</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- TEAM LEAVE -->
+            <div class="col-md-4">
+                <a href="/Employee/TeamLeave" class="text-decoration-none text-dark">
+                    <div class="glass-card text-center">
+                        <div class="icon">👥</div>
+                        <h5 class="fw-bold">Team Leave Status</h5>
+                        <p class="text-muted small">Check who is on leave today</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- SALARY -->
+            <div class="col-md-4">
+                <a href="/Employee/Salary" class="text-decoration-none text-dark">
+                    <div class="glass-card text-center">
+                        <div class="icon">💰</div>
+                        <h5 class="fw-bold">Salary</h5>
+                        <p class="text-muted small">View your monthly salary details</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- INBOX -->
+            <div class="col-md-4">
+                <a href="/Employee/Inbox" class="text-decoration-none text-dark">
+                    <div class="glass-card text-center">
+                        <div class="icon">📩</div>
+                        <h5 class="fw-bold">Inbox</h5>
+                        <p class="text-muted small">Messages & notifications</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER SECTION (RESPONSIVE) ===== -->
+        <div class="row mt-5 gy-4">
+
+            <!-- Attendance Box -->
+            <div class="col-md-6">
+                <div class="info-box">
+                    <div class="section-title">Today's Attendance</div>
+                    <p id="attendanceInfo">✔ Checked in at 9:12 AM</p>
+                </div>
+            </div>
+
+            <!-- Next Task Box -->
+            <div class="col-md-6">
+                <div class="info-box">
+                    <div class="section-title">Next Task</div>
+                    <p id="nextTask">Complete UI enhancements of dashboard</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

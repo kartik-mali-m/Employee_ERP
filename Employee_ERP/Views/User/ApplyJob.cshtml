@@ -1,0 +1,85 @@
+﻿@model Employee_ERP.Models.Job
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Apply Job</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body style="background:#f5f7fb;">
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">Apply for Job</h4>
+
+                        @if (TempData["Success"] != null)
+                        {
+                            <div class="alert alert-success">
+                                @TempData["Success"]
+                            </div>
+                        }
+
+                        <form method="post">
+
+                            <!-- Job Details (Read Only) -->
+                            <div class="mb-3">
+                                <label class="form-label">Job Title</label>
+                                <input type="text" class="form-control"
+                                       value="@Model.JobTitle" readonly />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control"
+                                       value="@Model.Location" readonly />
+                            </div>
+
+
+                            <!-- Hidden JobId -->
+                            <input type="hidden" name="JobId" value="@Model.JobId" />
+
+                            <!-- User Message -->
+                            <div class="mb-3">
+                                <label class="form-label">Why should we hire you?</label>
+                                <textarea name="Message"
+                                          class="form-control"
+                                          rows="4"
+                                          placeholder="Briefly explain your skills and experience"
+                                          required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                Apply Now
+                            </button>
+
+                            <a href="/User/Jobs" class="btn btn-secondary ms-2">
+                                Back
+                            </a>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

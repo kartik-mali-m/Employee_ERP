@@ -1,0 +1,134 @@
+﻿@model Employee_ERP.Models.User
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>My Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body style="background:#f5f7fb">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">My Profile</h4>
+
+                    <!-- BASIC DETAILS -->
+                    <h6 class="text-primary fw-bold mb-3">Basic Details</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="text-muted">Full Name</label>
+                            <div class="fw-semibold">@Model.FullName</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted">Email</label>
+                            <div class="fw-semibold">@Model.Email</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted">Mobile</label>
+                            <div class="fw-semibold">@Model.Mobile</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="text-muted">Gender</label>
+                            <div class="fw-semibold">@Model.Gender</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted">Date of Birth</label>
+                            <div class="fw-semibold">
+                                @(Model.DateOfBirth?.ToString("dd-MM-yyyy") ?? "N/A")
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted">Role</label>
+                            <div class="fw-semibold">@Model.Role</div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- EDUCATION -->
+                    <h6 class="text-primary fw-bold mb-3">Education</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="text-muted">Qualification</label>
+                            <div class="fw-semibold">@Model.Qualification</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-muted">Specialization</label>
+                            <div class="fw-semibold">@Model.Specialization</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-muted">Passing Year</label>
+                            <div class="fw-semibold">@Model.PassingYear</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="text-muted">Percentage</label>
+                            <div class="fw-semibold">@Model.Percentage</div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- SKILLS & JOB -->
+                    <h6 class="text-primary fw-bold mb-3">Skills & Job Preferences</h6>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="text-muted">Skills</label>
+                            <div class="fw-semibold">@Model.Skills</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted">Experience</label>
+                            <div class="fw-semibold">@Model.Experience</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted">Preferred Role</label>
+                            <div class="fw-semibold">@Model.PreferredRole</div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- PROFILE STATUS -->
+                    <div class="mt-3">
+                        <label class="text-muted">Profile Status</label>
+                        @if (Model.IsProfileCompleted)
+                        {
+                            <span class="badge bg-success ms-2">Completed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning ms-2">Incomplete</span>
+                        }
+                    </div>
+
+                    <a href="/User/UserIndex" class="btn btn-secondary mt-4">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

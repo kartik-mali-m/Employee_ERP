@@ -1,0 +1,32 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+<div class="container mt-5" style="max-width:400px">
+
+    <h3 class="text-center mb-4">Login</h3>
+
+    @if (ViewBag.error != null)
+    {
+        <div class="alert alert-danger text-center">@ViewBag.error</div>
+    }
+
+    <form method="post" asp-action="Login" asp-controller="User">
+
+        <div class="mb-3">
+            <label>Username</label>
+            <input type="text" name="t1" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label>Password</label>
+            <input type="password" name="t2" class="form-control" required />
+        </div>
+
+        <button class="btn btn-primary w-100">Login</button>
+
+    </form>
+</div>

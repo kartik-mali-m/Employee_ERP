@@ -1,0 +1,59 @@
+﻿@model Employee_ERP.Models.Employee
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-3">Add New Employee</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="card p-4 shadow-sm rounded-4">
+
+        <form method="post">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input asp-for="Phone" class="form-control" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Education</label>
+                    <input asp-for="Education" class="form-control" />
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Skills</label>
+                    <input asp-for="Skills" class="form-control" />
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary mt-3 px-4">Save Employee</button>
+
+        </form>
+
+    </div>
+
+</div>

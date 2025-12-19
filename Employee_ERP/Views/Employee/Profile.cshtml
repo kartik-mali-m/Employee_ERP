@@ -1,0 +1,190 @@
+﻿@model Employee_ERP.Models.Employee
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Employee Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef2f3, #8e9eab);
+            font-family: 'Poppins', sans-serif;
+            padding: 30px 0;
+        }
+
+        .profile-card {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0px 15px 40px rgba(0,0,0,0.15);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .avatar-lg {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #0d47a1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: 700;
+            margin: auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h3 {
+            font-weight: 700;
+            color: #0d47a1;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .profile-meta {
+            text-align: center;
+            color: #455a64;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #0d47a1;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 10px 14px;
+            border: 1px solid #b0c4de;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #005c97, #363795);
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 12px;
+            border: none;
+            width: 100%;
+            transition: .3s;
+        }
+
+            .btn-save:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            }
+
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ff5252;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .logout-btn:hover {
+                background: #e53935;
+            }
+
+    </style>
+</head>
+
+<body>
+
+    <a href="/Auth/Login" class="logout-btn">Logout</a>
+
+    <div class="profile-card">
+
+        <!-- Profile Avatar -->
+        <div class="avatar-lg">
+            @((Model?.FullName != null) ? Model.FullName.Substring(0, 1).ToUpper() : "U")
+        </div>
+
+        <h3>@Model?.FullName</h3>
+        <div class="profile-meta">
+            Employee ID: <b>@Model?.EmpId</b><br>
+            Role: <b>@Model?.Role</b>
+        </div>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-success text-center">@ViewBag.Message</div>
+        }
+
+        <!-- FORM -->
+        <form method="post" asp-action="Profile" asp-controller="Employee">
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label>Full Name</label>
+                    <input asp-for="FullName" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Email</label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Education</label>
+                    <input asp-for="Education" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Skills</label>
+                    <input asp-for="Skills" class="form-control" placeholder="C#, .NET, SQL..." />
+                </div>
+
+                <div class="col-md-6">
+                    <label>Phone Number</label>
+                    <input asp-for="Phone" class="form-control" />
+                </div>
+
+            </div>
+
+            <button class="btn-save mt-4">Save Changes</button>
+
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="/Employee/Dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

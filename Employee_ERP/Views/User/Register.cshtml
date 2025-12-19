@@ -1,0 +1,115 @@
+﻿@model Employee_ERP.Models.User
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+
+<link href="~/css/register.css" rel="stylesheet" />
+
+<div class="register-wrapper">
+    <div class="register-card">
+
+        <h2 class="text-center fw-bold mb-4">User Profile</h2>
+
+        <form id="regForm" asp-action="Register" asp-controller="User" method="post">
+
+            <!-- BASIC DETAILS -->
+            <div class="mb-3">
+                <label>Full Name</label>
+                <input asp-for="FullName" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input asp-for="Email" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input asp-for="PasswordHash" type="password"
+                       class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Mobile</label>
+                <input asp-for="Mobile" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Gender</label>
+                <select asp-for="Gender" class="form-control" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Date of Birth</label>
+                <input asp-for="DateOfBirth" type="date"
+                       class="form-control" />
+            </div>
+
+            <hr />
+
+            <!-- EDUCATION -->
+            <div class="mb-3">
+                <label>Qualification</label>
+                <input asp-for="Qualification" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Specialization</label>
+                <input asp-for="Specialization" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Passing Year</label>
+                <input asp-for="PassingYear" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Percentage</label>
+                <input asp-for="Percentage" class="form-control" required />
+            </div>
+
+            <hr />
+
+            <!-- SKILLS -->
+            <div class="mb-3">
+                <label>Skills</label>
+                <input asp-for="Skills" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label>Experience</label>
+                <select asp-for="Experience" class="form-control" required>
+                    <option value="">Select</option>
+                    <option>Fresher</option>
+                    <option>1-2 Years</option>
+                    <option>3+ Years</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Preferred Role</label>
+                <input asp-for="PreferredRole" class="form-control" required />
+            </div>
+
+            <!-- HIDDEN -->
+            <input type="hidden" asp-for="Role" value="User" />
+            <input type="hidden" asp-for="IsProfileCompleted" value="true" />
+
+            <button type="submit" class="btn-register">
+                Save Profile
+            </button>
+
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,260 @@
+﻿@model Employee_ERP.Models.User
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Dashboard | ERP Ease</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f5f7fb;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        /* Sidebar */
+        .sidebar{
+            height:100vh;
+            width:240px;
+            position:fixed;
+            background:linear-gradient(180deg,#1e3a8a,#2563eb);
+            color:#fff;
+            padding:28px 20px;
+        }
+        .sidebar h4{font-weight:700;margin-bottom:32px;}
+        .sidebar a{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:12px 14px;
+            margin-bottom:10px;
+            border-radius:12px;
+            text-decoration:none;
+            color:#e0e7ff;
+            transition:.25s;
+        }
+        .sidebar a:hover{background:rgba(255,255,255,0.15);color:#fff;}
+        .sidebar a.active{background:#fff;color:#1e3a8a;font-weight:600;}
+
+        /* Main */
+        .main{margin-left:240px;padding:30px;}
+
+        /* Top bar */
+        .topbar{
+            background:#fff;
+            border-radius:18px;
+            padding:20px 26px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        /* Stats */
+        .stat{
+            background:#fff;
+            border-radius:18px;
+            padding:22px;
+            text-align:center;
+            box-shadow:0 8px 22px rgba(0,0,0,0.08);
+            transition:.25s;
+        }
+        .stat:hover{transform:translateY(-4px);}        
+        .stat i{font-size:26px;margin-bottom:8px;}
+
+        /* Action cards (clean & simple) */
+        .action{
+            background:#fff;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 10px 26px rgba(0,0,0,0.1);
+            transition:.25s;
+            height:100%;
+        }
+        .action:hover{transform:translateY(-6px);}        
+        .action img{
+            width:100%;
+            height:160px;
+            object-fit:cover;
+            display:block;
+        }
+        .action-body{
+            padding:18px 20px 22px;
+        }
+        .action-body h5{
+            font-weight:600;
+            margin-bottom:6px;
+        }
+        .action-body p{
+            font-size:0.9rem;
+            color:#6b7280;
+            margin-bottom:12px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <script>
+        document.addEventListener('DOMContentLoaded',()=>{
+            const links=document.querySelectorAll('.sidebar a');
+            const current=window.location.pathname.toLowerCase();
+            links.forEach(l=>{
+                if(current===l.getAttribute('href').toLowerCase()){
+                    l.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <h4>ERP Ease</h4>
+        <a href="/User/Profile"><i class="fa fa-chart-line"></i> Dashboard</a>
+    <a href="/User/Profile"><i class="fa fa-user"></i> Profile</a>
+    <a href="/User/Jobs"><i class="fa fa-list"></i> View Jobs</a>
+    <a href="/User/Applyed"><i class="fa fa-briefcase"></i> Applyed Job</a>
+    <a href="/Exam/TestGemini"><i class="fa fa-pen"></i> Online Exam</a>
+    <a href="/User/Result"><i class="fa fa-award"></i> Results</a>
+    <a href="/A/Logout"><i class="fa fa-sign-out"></i> Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0">Welcome, @ViewBag.UserName 👋</h4>
+            <small class="text-muted">User Dashboard • ERP System</small>
+        </div>
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=80&q=60" class="rounded-circle" width="46">
+    </div>
+
+
+
+    <!-- IMPORTANT USER DETAILS -->
+        <div class="row g-4 mb-4">
+
+            <!-- JOBS APPLIED -->
+            <div class="col-md-3 col-6">
+                <a href="/User/MyActivity" style="text-decoration:none;color:inherit;">
+                    <div class="stat">
+                        <i class="fa fa-briefcase text-primary"></i>
+                        <h6>Jobs Applied</h6>
+                        <strong>@ViewBag.JobsApplied</strong>
+                    </div>
+                </a>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="col-md-3 col-6">
+                <a href="/User/Profile" style="text-decoration:none;color:inherit;">
+                    <div class="stat">
+                        <i class="fa fa-file text-success"></i>
+                        <h6>Profile</h6>
+                        <strong>@(Model.IsProfileCompleted ? "Completed" : "Pending")</strong>
+                    </div>
+                </a>
+            </div>
+
+            <!-- EXAM -->
+            <div class="col-md-3 col-6">
+                <a href="/Exam/Start" style="text-decoration:none;color:inherit;">
+                    <div class="stat">
+                        <i class="fa fa-pen text-warning"></i>
+                        <h6>Exam</h6>
+                        <strong>Pending</strong>
+                    </div>
+                </a>
+            </div>
+
+            <!-- MESSAGES -->
+            <div class="col-md-3 col-6">
+                <a href="/Exam/Rselt" style="text-decoration:none;color:inherit;">
+                    <div class="stat">
+                        <i class="fa fa-envelope text-danger"></i>
+                        <h6>Messages</h6>
+                        <strong>@ViewBag.Messages</strong>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+
+    <!-- ACTIONS -->
+    <!-- VIEW JOBS QUICK CARD -->
+    <h5 class="fw-bold mb-3">Quick Actions</h5>
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="action">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80">
+                <div class="action-body">
+                    <h5>My Profile</h5>
+                    <p>View & update your personal and education details.</p>
+                    <a href="/User/Profile" class="btn btn-primary btn-sm">Open</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="action">
+                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80">
+                <div class="action-body">
+                    <h5>View Jobs</h5>
+                    <p>Browse all current job openings before applying.</p>
+                    <a href="/User/Jobs" class="btn btn-dark btn-sm">View Jobs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="action">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80">
+                <div class="action-body">
+                    <h5>Apply Job</h5>
+                    <p>Apply for open positions in the organization.</p>
+                    <a href="/User/ApplyJob" class="btn btn-success btn-sm">Apply</a>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="action">
+                <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?auto=format&fit=crop&w=800&q=80">
+                <div class="action-body">
+                    <h5>Online Exam</h5>
+                    <p>Take skill-based assessment test.</p>
+                    <a href="/User/Exam" class="btn btn-warning btn-sm">Start</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="action">
+                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80">
+                <div class="action-body">
+                    <h5>Results</h5>
+                    <p>View exam result and selection status.</p>
+                    <a href="/User/Result" class="btn btn-danger btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
